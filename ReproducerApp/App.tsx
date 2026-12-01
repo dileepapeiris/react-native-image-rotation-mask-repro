@@ -1,5 +1,5 @@
-import React from 'react';
-import { Image, StatusBar, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Image, StatusBar, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 const source = require('./assets/test-pattern.png');
 
@@ -19,6 +19,12 @@ function Row({ title, children }: { title: string; children: React.ReactNode }) 
 }
 
 function App() {
+  const { width: screenWidth, height: screenHeight } = useWindowDimensions();
+  const landscape = screenWidth > screenHeight;
+  const [rotations, setRotations] = useState(0);
+  useEffect(() => {
+    setRotations(n => n + 1);
+  }, [landscape]);
   const count = 3;
   return (
     <View style={styles.container}>
