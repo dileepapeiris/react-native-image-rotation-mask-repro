@@ -69,3 +69,7 @@ subview of a clipping view, with a path equal to the subview's bounds at layout 
 the image view's bounds during the rotation, but the mask is a fresh layer already at the final path,
 so the image is clipped to the final size from the first frame. The mask is installed even when the
 view has no border radius.
+
+## Branch `review-suggestion-check`
+
+Test screen for the review of react/react-native#60253: row A is an `Image` with a two-colour border, row B is a row of `flex: 1` images whose count changes without animation after each rotation. The app rotates itself 5 s and 13 s after launch. `media/review-check/` has the screenshots and rotation frames for upstream, the reviewer's early-return variant and the PR (iOS 26.5 simulator, Slow Animations on).
