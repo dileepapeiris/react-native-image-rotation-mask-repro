@@ -19,15 +19,20 @@ function Row({ title, children }: { title: string; children: React.ReactNode }) 
 }
 
 function App() {
+  const count = 3;
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
-      <Row title="Image, resizeMode cover">
-        <Image source={source} resizeMode="cover" style={styles.fill} />
-      </Row>
-      <Row title="View (control)">
-        <View style={[styles.fill, styles.plain]} />
-      </Row>
+      <Text style={styles.title}>A. Image with a border</Text>
+      <Image source={source} resizeMode="cover" style={styles.bordered} />
+      <Text style={[styles.title, styles.margin]}>B. {count} images, flex: 1 (count changes without animation)</Text>
+      <View style={styles.row}>
+        {Array.from({ length: count }, (_, index) => (
+          <View key={index} style={styles.item}>
+            <Image source={source} resizeMode="cover" style={styles.fill} />
+          </View>
+        ))}
+      </View>
     </View>
   );
 }
