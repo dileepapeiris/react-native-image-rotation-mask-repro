@@ -35,7 +35,16 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
       connectionOptions: connectionOptions
     )
 
-   
+    scheduleRotation(windowScene, .landscapeLeft, after: 5)
+    scheduleRotation(windowScene, .portrait, after: 13)
+  }
+
+  private func scheduleRotation(_ scene: UIWindowScene, _ orientations: UIInterfaceOrientationMask, after seconds: Double) {
+    DispatchQueue.main.asyncAfter(deadline: .now() + seconds) {
+      if #available(iOS 16.0, *) {
+        scene.requestGeometryUpdate(.iOS(interfaceOrientations: orientations))
+      }
+    }
   }
 
   func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
