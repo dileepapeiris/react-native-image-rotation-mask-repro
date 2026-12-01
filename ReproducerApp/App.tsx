@@ -25,7 +25,17 @@ function App() {
   useEffect(() => {
     setRotations(n => n + 1);
   }, [landscape]);
-  const count = 3;
+  const [count, setCount] = useState(3);
+  useEffect(() => {
+    if (rotations < 2) {
+      return;
+    }
+    setCount(3);
+    const timers = [5000, 7000, 9000, 11000].map((ms, i) =>
+      setTimeout(() => setCount(i % 2 === 0 ? 2 : 3), ms),
+    );
+    return () => timers.forEach(clearTimeout);
+  }, [rotations]);
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
